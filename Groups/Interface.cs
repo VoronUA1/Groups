@@ -52,6 +52,7 @@ public static class Interface
 			GameObject groups = new("Groups", typeof(RectTransform));
 			groups.AddComponent<DragNDrop>();
 			groups.transform.SetParent(__instance.m_rootObject.transform);
+			groups.transform.SetSiblingIndex(Minimap.instance.transform.GetSiblingIndex() - 1);
 			groups.transform.localPosition = Groups.groupInterfaceAnchor.Value;
 			groupMemberFirst = UnityEngine.Object.Instantiate(EnemyHud.instance.m_baseHudPlayer, groups.transform);
 			groupMemberFirst.transform.localPosition = Vector3.zero;
